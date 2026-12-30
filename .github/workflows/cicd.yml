@@ -45,7 +45,7 @@ jobs:
       - name: Run tests
         run: npm test
   build:
-  needs: [lint, test]
+    needs: [lint, test]
     runs-on: ubuntu-latest
     defaults:
       run:
