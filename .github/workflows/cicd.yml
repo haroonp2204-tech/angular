@@ -68,3 +68,18 @@ jobs:
         with:
           name: build-artifacts
           path: proj/dist/
+  deloy:
+    needs: [lint, test, build]
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./proj
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+      
+      - name: install vercel
+        uses: npm install -g vercel
+      
+      - name: Deploy to Vercel
+        run: vercel --prod --yes --token ${{ secrets.Vercel }}
