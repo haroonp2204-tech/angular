@@ -26,6 +26,7 @@ jobs:
       - name: Run lint
         run: npm run lint
   test:
+    needs: [lint]
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -44,6 +45,7 @@ jobs:
       - name: Run tests
         run: npm test
   build:
+  needs: [lint, test]
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -62,7 +64,7 @@ jobs:
       - name: Run build
         run: npm run build
       - name: Upload build artifacts
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: build-artifacts
           path: proj/dist/
