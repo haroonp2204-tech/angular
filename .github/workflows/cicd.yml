@@ -70,11 +70,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: build-artifacts
-          path: proj/dist/
+          path: proj/dist/proj/browser/
 
       - name: install vercel
         run: npm install --global vercel
       
       - name: Deploy to Vercel
-        run: vercel deploy dist --prod --yes --token ${{ secrets.Vercel }}
+         run: vercel deploy dist/proj/browser --prod --yes --token ${{ secrets.Vercel }}
   
