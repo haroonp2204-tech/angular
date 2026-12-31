@@ -77,5 +77,5 @@ jobs:
       
       - name: Deploy to Vercel
         working-directory: .
-        run: vercel deploy --prod --yes --token ${{ secrets.Vercel }
+        run: vercel deploy --prod --yes --token ${{ secrets.Vercel }}
   
